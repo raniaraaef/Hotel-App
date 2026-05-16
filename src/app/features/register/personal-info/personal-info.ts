@@ -43,7 +43,6 @@ export class PersonalInfo implements OnInit {
     });
   }
 
-  // Task 5: typed getter — avoids repeating the cast everywhere
   get preferences(): FormArray<FormControl<string>> {
     return this.form.get('stayInfo.preferences') as FormArray<FormControl<string>>;
   }
@@ -59,23 +58,17 @@ export class PersonalInfo implements OnInit {
   onSubmit(): void {
     if (this.form.invalid) return;
     const val = this.form.getRawValue();
-
-    // save credentials so the user can login with them
-    const key = `${val.credentials.password}`;
     const stored = JSON.parse(localStorage.getItem('hotel_registered_users') || '{}');
     stored[`${val.personalInfo.fullName}/${val.credentials.password}`] = {
       role: 'staff',
       token: `token-${(val.personalInfo.fullName ?? 'user').replace(/\s/g, '').toLowerCase()}`,
     };
     localStorage.setItem('hotel_registered_users', JSON.stringify(stored));
-
-    console.log('Guest Registration:', val);
     this.router.navigate(['/bookings']);
   }
 
   onReset(): void {
     this.form.reset();
-    // clear FormArray on reset
     while (this.preferences.length) {
       this.preferences.removeAt(0);
     }

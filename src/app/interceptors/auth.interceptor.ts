@@ -6,7 +6,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth  = inject(AuthService);
   const token = auth.getToken();
 
-  // don't attach token to login requests
   if (!token || req.url.includes('/login')) {
     return next(req);
   }

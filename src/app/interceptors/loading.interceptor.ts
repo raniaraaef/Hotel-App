@@ -6,7 +6,5 @@ import { LoadingService } from '../services/loading.service';
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   const loading = inject(LoadingService);
   loading.increment();
-  return next(req).pipe(
-    finalize(() => loading.decrement()) // runs on complete AND error
-  );
+  return next(req).pipe(finalize(() => loading.decrement()));
 };

@@ -30,7 +30,6 @@
       <button class="btn-delete" (click)="deleteBooking()">Delete</button>
     </div>
 
-    <!-- Notes — canDeactivate guard watches this -->
     <div class="notes-section">
       <label for="notes">Notes</label>
       <textarea
@@ -47,7 +46,6 @@
     </div>
   }
 
-  <!-- Edit form -->
   @if (booking && editMode) {
     <button class="btn-back" (click)="cancelEdit()">← Cancel</button>
     <h2 class="guest-name">Edit Booking</h2>

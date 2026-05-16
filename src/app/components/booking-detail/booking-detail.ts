@@ -17,15 +17,10 @@ export class BookingDetail implements OnInit, HasUnsavedChanges {
   booking: Booking | undefined;
   loading = false;
   error   = '';
-
-  // notes — guarded by canDeactivate
   notes      = '';
   savedNotes = '';
-
-  // edit mode
   editMode  = false;
   roomTypes = Object.values(RoomType);
-
   editForm!: ReturnType<typeof this.fb.group>;
 
   constructor(
@@ -69,17 +64,13 @@ export class BookingDetail implements OnInit, HasUnsavedChanges {
   saveNotes(): void {
     if (!this.booking) return;
     this.bookingService.update(this.booking.id, { ...this.booking, notes: this.notes }).subscribe({
-      next: (saved) => {
-        this.booking    = saved;
-        this.savedNotes = this.notes;
-      },
+      next: (saved) => { this.booking = saved; this.savedNotes = this.notes; },
       error: (err) => { this.error = err.message; },
     });
   }
 
   goBack(): void { this.router.navigate(['/bookings']); }
 
-  // ── Edit ──────────────────────────────────────────────────────────────────
   startEdit(): void {
     if (!this.booking) return;
     this.editForm.patchValue({
@@ -94,7 +85,6 @@ export class BookingDetail implements OnInit, HasUnsavedChanges {
 
   saveEdit(): void {
     if (this.editForm.invalid || !this.booking) return;
-    // merge form values with existing booking to preserve price, status, id
     const updated: Booking = {
       ...this.booking,
       ...this.editForm.value,
@@ -109,7 +99,6 @@ export class BookingDetail implements OnInit, HasUnsavedChanges {
 
   cancelEdit(): void { this.editMode = false; }
 
-  // ── Delete ────────────────────────────────────────────────────────────────
   deleteBooking(): void {
     if (!this.booking) return;
     if (!confirm(`Delete booking for ${this.booking.guestName}?`)) return;
