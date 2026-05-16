@@ -1,0 +1,24 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-icon">🏨</div>
+    <h2>HotelApp</h2>
+    <p class="login-sub">Staff Portal — Sign in to continue</p>
+
+    @if (error) {
+      <p class="login-error">{{ error }}</p>
+    }
+
+    <div class="field">
+      <label>Username</label>
+      <input [(ngModel)]="username" type="text" placeholder="admin or staff" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input [(ngModel)]="password" type="password" placeholder="••••••••" />
+    </div>
+
+    <button class="btn-login" (click)="login()">Login</button>
+
+    <p class="login-hint">Demo: admin / admin123 &nbsp;|&nbsp; staff / staff123</p>
+  </div>
+</div>

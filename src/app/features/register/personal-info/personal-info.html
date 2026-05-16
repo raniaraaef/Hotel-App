@@ -1,0 +1,124 @@
+<div class="register-container">
+  <h2>Guest Registration</h2>
+  <p class="subtitle">Reactive Form — nested groups + FormArray + custom validators</p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <!-- ── Personal Info ── -->
+    <fieldset formGroupName="personalInfo">
+      <legend>Personal Info</legend>
+      <div class="form-row">
+
+        <div class="field">
+          <label>Full Name</label>
+          <input formControlName="fullName" type="text" />
+          @if (form.get('personalInfo.fullName')?.invalid && form.get('personalInfo.fullName')?.touched) {
+            <span class="error">Min 3 characters</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input formControlName="email" type="email" />
+          @if (form.get('personalInfo.email')?.invalid && form.get('personalInfo.email')?.touched) {
+            <span class="error">Must be a valid email</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>National ID</label>
+          <input formControlName="nationalId" type="text" />
+          @if (form.get('personalInfo.nationalId')?.errors?.['nationalId'] && form.get('personalInfo.nationalId')?.touched) {
+            <span class="error">Must be exactly 14 digits</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>Phone</label>
+          <input formControlName="phone" type="text" />
+          @if (form.get('personalInfo.phone')?.errors?.['egyptianPhone'] && form.get('personalInfo.phone')?.touched) {
+            <span class="error">Must be a valid Egyptian phone</span>
+          }
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- ── Stay Info ── -->
+    <fieldset formGroupName="stayInfo">
+      <legend>Stay Info</legend>
+      <div class="form-row">
+
+        <div class="field">
+          <label>Room Type</label>
+          <select formControlName="roomType">
+            <option value="Standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Check-in</label>
+          <input formControlName="checkIn" type="date" />
+          @if (form.get('stayInfo.checkIn')?.invalid && form.get('stayInfo.checkIn')?.touched) {
+            <span class="error">Check-in date is required</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>Nights</label>
+          <input formControlName="nights" type="number" min="1" max="30" />
+          @if (form.get('stayInfo.nights')?.invalid && form.get('stayInfo.nights')?.touched) {
+            <span class="error">Between 1 and 30 nights</span>
+          }
+        </div>
+
+      </div>
+
+      <!-- Task 5: FormArray preferences -->
+      <div class="preferences-section" formArrayName="preferences">
+        <p class="section-label">Preferences (FormArray)</p>
+        @for (pref of preferences.controls; track $index) {
+          <div class="pref-row">
+            <input [formControlName]="$index" type="text" placeholder="e.g. Sea view" />
+            <button type="button" class="btn-remove" (click)="removePreference($index)">×</button>
+          </div>
+        }
+        <button type="button" class="btn-add-pref" (click)="addPreference()">+ Add Preference</button>
+      </div>
+    </fieldset>
+
+    <!-- ── Credentials ── -->
+    <fieldset formGroupName="credentials">
+      <legend>Credentials</legend>
+      <div class="form-row">
+
+        <div class="field">
+          <label>Password</label>
+          <input formControlName="password" type="password" />
+          @if (form.get('credentials.password')?.invalid && form.get('credentials.password')?.touched) {
+            <span class="error">Min 6 characters</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>Confirm Password</label>
+          <!-- Task 4: error lives on the group, shown under confirmPassword -->
+          <input formControlName="confirmPassword" type="password" />
+          @if (form.get('credentials')?.errors?.['passwordMismatch'] && form.get('credentials.confirmPassword')?.touched) {
+            <span class="error">Passwords do not match</span>
+          }
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn-submit" [disabled]="form.invalid">Register Guest</button>
+      <button type="button" class="btn-reset" (click)="onReset()">Reset</button>
+    </div>
+
+  </form>
+</div>

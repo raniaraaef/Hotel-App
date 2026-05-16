@@ -1,0 +1,59 @@
+{
+  "bookings": [
+    {
+      "status": "checked-in",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "guestName": "Sara Ali",
+      "roomNumber": 205,
+      "roomType": "Suite",
+      "price": 400,
+      "checkIn": "2026-03-22",
+      "nights": 5,
+      "status": "confirmed"
+    },
+    {
+      "id": "3",
+      "guestName": "Omar Hassan",
+      "roomNumber": 310,
+      "roomType": "Deluxe",
+      "price": 200,
+      "checkIn": "2026-03-25",
+      "nights": 2,
+      "status": "confirmed"
+    },
+    {
+      "id": "4",
+      "guestName": "Mariam Adel",
+      "roomNumber": 408,
+      "roomType": "Suite",
+      "price": 400,
+      "checkIn": "2026-03-15",
+      "nights": 7,
+      "status": "checked-out"
+    },
+    {
+      "id": "5",
+      "guestName": "Yousef Khaled",
+      "roomNumber": 102,
+      "roomType": "Standard",
+      "price": 100,
+      "checkIn": "2026-03-28",
+      "nights": 1,
+      "status": "confirmed"
+    },
+    {
+      "guestName": "rania",
+      "roomNumber": 101,
+      "roomType": "Standard",
+      "price": 100,
+      "checkIn": "2026-05-13",
+      "nights": 1,
+      "status": "confirmed",
+      "id": "1XepIAGlx1M"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

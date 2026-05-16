@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: linear-gradient(160deg, #fdf6f0 0%, #f5f0eb 50%, #f0ebe5 100%);
+  background-attachment: fixed;
+  color: #2d3748;
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+:root {
+  --primary:   #b5451b;
+  --primary-h: #963a17;
+  --primary-l: #fef3ee;
+  --accent:    #e8a87c;
+  --accent2:   #f0c9a8;
+  --bg:        #fdf6f0;
+  --surface:   #ffffff;
+  --surface2:  #faf7f4;
+  --border:    #e8ddd5;
+  --text:      #2d3748;
+  --text-muted:#8a7a6e;
+  --success:   #2f855a;
+  --success-l: #f0fff4;
+  --danger:    #c53030;
+  --danger-l:  #fff5f5;
+  --info:      #2b6cb0;
+  --info-l:    #ebf8ff;
+  --warning:   #b7791f;
+  --radius:    10px;
+  --shadow:    0 2px 12px rgba(181,69,27,0.08);
+  --shadow-lg: 0 8px 32px rgba(181,69,27,0.12);
+}

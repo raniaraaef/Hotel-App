@@ -1,0 +1,117 @@
+.register-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem;
+  color: var(--text);
+}
+
+h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.75rem; }
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+legend {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0 0.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+
+label { font-size: 0.82rem; color: var(--text); font-weight: 600; }
+
+input, select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(181,69,27,0.1);
+}
+
+input.ng-invalid.ng-touched { border-color: var(--danger); }
+input.ng-valid.ng-touched   { border-color: var(--success); }
+
+.error { color: var(--danger); font-size: 0.78rem; }
+
+.preferences-section { margin-top: 1rem; }
+.section-label { color: var(--primary); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+.pref-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.pref-row input { flex: 1; }
+
+.btn-remove {
+  background: #fff5f5;
+  color: var(--danger);
+  border: 1px solid #fed7d7;
+  border-radius: 6px;
+  width: 34px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+}
+.btn-remove:hover { background: #fed7d7; }
+
+.btn-add-pref {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  margin-top: 4px;
+}
+.btn-add-pref:hover { background: var(--border); }
+
+.form-actions { display: flex; gap: 1rem; margin-top: 0.5rem; }
+
+.btn-submit {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.btn-submit:hover { background: var(--primary-h); }
+.btn-submit:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+
+.btn-reset {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.btn-reset:hover { background: var(--surface2); }

@@ -1,0 +1,87 @@
+<div class="booking-detail">
+
+  @if (loading) { <p class="loading">Loading...</p> }
+  @if (error)   { <p class="not-found">{{ error }}</p> }
+
+  @if (!loading && !error && !booking) {
+    <p class="not-found">Booking not found.</p>
+    <button class="btn-back" routerLink="/bookings">← Back to Bookings</button>
+  }
+
+  @if (booking && !editMode) {
+    <button class="btn-back" (click)="goBack()">← Back to Bookings</button>
+    <span class="room-type-badge">{{ booking.roomType }}</span>
+    <h2 class="guest-name">{{ booking.guestName }}</h2>
+
+    <div class="detail-meta">
+      <span>🏨 Room {{ booking.roomNumber }}</span>
+      <span>📅 {{ booking.checkIn }}</span>
+      <span>🌙 {{ booking.nights }} night{{ booking.nights === 1 ? '' : 's' }}</span>
+      <span>💰 ${{ booking.price }}/night</span>
+    </div>
+
+    <p class="status" [class]="'status-' + booking.status">
+      Status: <strong>{{ booking.status | titlecase }}</strong>
+    </p>
+    <p class="total-cost">Total Stay Cost: <strong>${{ totalCost }}</strong></p>
+
+    <div class="action-row">
+      <button class="btn-edit" (click)="startEdit()">Edit Booking</button>
+      <button class="btn-delete" (click)="deleteBooking()">Delete</button>
+    </div>
+
+    <!-- Notes — canDeactivate guard watches this -->
+    <div class="notes-section">
+      <label for="notes">Notes</label>
+      <textarea
+        id="notes"
+        [value]="notes"
+        (input)="notes = $any($event.target).value"
+        placeholder="Add notes about this booking..."
+        rows="4"
+      ></textarea>
+      @if (savedNotes) {
+        <p class="saved-note-preview">💾 Saved: {{ savedNotes }}</p>
+      }
+      <button class="btn-save" (click)="saveNotes()">Save Notes</button>
+    </div>
+  }
+
+  <!-- Edit form -->
+  @if (booking && editMode) {
+    <button class="btn-back" (click)="cancelEdit()">← Cancel</button>
+    <h2 class="guest-name">Edit Booking</h2>
+
+    <form [formGroup]="editForm" (ngSubmit)="saveEdit()" class="edit-form">
+      <div class="field">
+        <label>Guest Name</label>
+        <input formControlName="guestName" type="text" />
+      </div>
+      <div class="field">
+        <label>Room Number</label>
+        <input formControlName="roomNumber" type="number" />
+      </div>
+      <div class="field">
+        <label>Room Type</label>
+        <select formControlName="roomType">
+          @for (rt of roomTypes; track rt) {
+            <option [value]="rt">{{ rt }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label>Check-in</label>
+        <input formControlName="checkIn" type="date" />
+      </div>
+      <div class="field">
+        <label>Nights</label>
+        <input formControlName="nights" type="number" min="1" />
+      </div>
+      <div class="action-row">
+        <button type="submit" class="btn-edit" [disabled]="editForm.invalid">Save</button>
+        <button type="button" class="btn-delete" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+  }
+
+</div>

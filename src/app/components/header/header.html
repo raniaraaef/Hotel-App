@@ -1,0 +1,19 @@
+<header class="app-header">
+  <div class="brand">
+    <div class="logo-circle">🏨</div>
+    <div class="brand-text">
+      <span class="logo-text">HotelApp</span>
+      <span class="logo-sub">Hotel Management System</span>
+    </div>
+  </div>
+
+  @if (auth.isLoggedIn()) {
+    <div class="welcome">
+      <div class="welcome-avatar">{{ welcomeInitial }}</div>
+      <div class="welcome-info">
+        <span class="welcome-name">{{ welcomeMessage }}</span>
+        <span class="welcome-role">{{ auth.getRole() | titlecase }}</span>
+      </div>
+    </div>
+  }
+</header>

@@ -1,0 +1,37 @@
+<nav class="app-navbar">
+  <a routerLink="/bookings"     routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Bookings</a>
+  <a routerLink="/bookings/new" routerLinkActive="active">New Booking</a>
+  <a routerLink="/register"     routerLinkActive="active">Register Guest</a>
+
+  <div class="nav-right">
+    <!-- Notification badge — async pipe, zero subscribe() calls -->
+    <div class="notif-wrapper">
+      <button class="notif-btn" (click)="toggleNotifications()">
+        Notifications
+        @let count = (notify.count$ | async) ?? 0;
+        @if (count > 0) {
+          <span class="badge">{{ count }}</span>
+        }
+      </button>
+
+      @if (showNotifications) {
+        <div class="notif-dropdown">
+          @for (msg of (notify.messages$ | async) ?? []; track $index) {
+            <div class="notif-item">{{ msg }}</div>
+          }
+          @if (((notify.count$ | async) ?? 0) === 0) {
+            <div class="notif-empty">No notifications</div>
+          }
+          <button class="btn-clear" (click)="clearAll()">Clear All</button>
+        </div>
+      }
+    </div>
+
+    @if (auth.isLoggedIn()) {
+      <span class="user-role">({{ auth.getRole() }})</span>
+      <a class="logout-btn" (click)="logout()">Logout</a>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    }
+  </div>
+</nav>

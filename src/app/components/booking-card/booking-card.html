@@ -1,0 +1,32 @@
+<div class="booking-card">
+  <div class="card-body">
+    <!-- Left: room info -->
+    <div class="card-info">
+      <div class="room-label">Room {{ booking.roomNumber }} — {{ booking.guestName }}</div>
+      <!-- meta line includes the live "Online for Xs" counter -->
+      <div class="card-meta">
+        <span>{{ booking.roomType }}</span>
+        <span>💰 ${{ booking.price }}/night</span>
+        <span>📅 {{ booking.checkIn }}</span>
+        <span>🌙 {{ booking.nights }} night{{ booking.nights === 1 ? '' : 's' }}</span>
+        <span class="online-badge">🟢 Online for {{ seconds }}s</span>
+      </div>
+      <!-- Quick note input — auto-focused via @ViewChild in ngAfterViewInit -->
+      <input
+        #quickNoteInput
+        type="text"
+        placeholder="Quick note…"
+        class="note-input"
+      />
+    </div>
+
+    <!-- Right: action buttons -->
+    <div class="card-actions">
+      <button class="btn-view" (click)="onView()">View</button>
+      <button class="btn-checkin" [disabled]="booking.status !== 'confirmed'" (click)="onCheckIn()">
+        {{ booking.status === 'confirmed' ? 'Check In' : 'Done' }}
+      </button>
+      <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+    </div>
+  </div>
+</div>

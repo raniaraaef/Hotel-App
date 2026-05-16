@@ -1,0 +1,77 @@
+.new-booking-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+}
+
+h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.75rem; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+label { font-size: 0.82rem; color: var(--text); font-weight: 600; }
+
+input, select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.92rem;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(181,69,27,0.1);
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched { border-color: var(--danger); }
+
+input.ng-valid.ng-touched,
+select.ng-valid.ng-touched { border-color: var(--success); }
+
+.error { color: var(--danger); font-size: 0.78rem; }
+
+.form-actions { display: flex; gap: 1rem; }
+
+.btn-submit {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: background 0.2s;
+}
+.btn-submit:hover { background: var(--primary-h); }
+.btn-submit:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+
+.btn-reset {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: background 0.2s;
+}
+.btn-reset:hover { background: var(--surface2); }

@@ -1,0 +1,39 @@
+<div class="booking-list">
+  <h2>{{ title }}</h2>
+  <p class="subtitle">Today: {{ today | date:'MMM d, y' }} &mdash; {{ activeCount }} active bookings</p>
+
+  <!-- Task 3: live search -->
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearch($event)"
+      placeholder="Search and filter bookings in real time..."
+      class="search-input"
+    />
+  </div>
+
+  @if (loading) { <p class="loading">⏳ Loading...</p> }
+  @if (error)   { <p class="error-msg">{{ error }}</p> }
+
+  @if (!loading && !error) {
+    @for (b of filteredBookings; track b.id) {
+      <app-booking-card
+        [booking]="b"
+        (view)="viewBooking($event)"
+        (checkIn)="checkIn($event)"
+        (cancel)="cancelBooking($event)">
+      </app-booking-card>
+    }
+
+    @if (filteredBookings.length === 0) {
+      <p class="empty-state">No bookings found.</p>
+    }
+
+    @if (searchTerm) {
+      <p class="search-count">
+        Showing {{ filteredBookings.length }} of {{ bookings.length }} bookings matching "{{ searchTerm }}"
+      </p>
+    }
+  }
+</div>

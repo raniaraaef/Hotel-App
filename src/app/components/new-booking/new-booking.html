@@ -1,0 +1,107 @@
+<div class="new-booking-container">
+  <h2>New Booking</h2>
+  <p class="subtitle">Template-Driven Form</p>
+
+  <form #bookingForm="ngForm" (ngSubmit)="onSubmit(bookingForm)">
+
+    <div class="form-row">
+
+      <div class="field">
+        <label>Guest Name</label>
+        <input
+          name="guestName"
+          [(ngModel)]="guestName"
+          required minlength="3"
+          #guestNameRef="ngModel"
+          type="text" />
+        @if (guestNameRef.invalid && guestNameRef.touched) {
+          <span class="error">Min 3 characters</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input
+          name="email"
+          [(ngModel)]="email"
+          required email
+          #emailRef="ngModel"
+          type="email" />
+        @if (emailRef.invalid && emailRef.touched) {
+          <span class="error">Must be a valid email</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Phone</label>
+        <input
+          name="phone"
+          [(ngModel)]="phone"
+          required pattern="^01[0125]\d{8}$"
+          #phoneRef="ngModel"
+          type="text" />
+        @if (phoneRef.invalid && phoneRef.touched) {
+          <span class="error">Must be a valid Egyptian phone (01x...)</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Room Number</label>
+        <input
+          name="roomNumber"
+          [(ngModel)]="roomNumber"
+          required
+          #roomNumberRef="ngModel"
+          type="number" />
+        @if (roomNumberRef.invalid && roomNumberRef.touched) {
+          <span class="error">Room number is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Room Type</label>
+        <select name="roomType" [(ngModel)]="roomType" required #roomTypeRef="ngModel">
+          @for (rt of roomTypes; track rt) {
+            <option [value]="rt">{{ rt }}</option>
+          }
+        </select>
+        @if (roomTypeRef.invalid && roomTypeRef.touched) {
+          <span class="error">Room type is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Check-in Date</label>
+        <input
+          name="checkIn"
+          [(ngModel)]="checkIn"
+          required
+          #checkInRef="ngModel"
+          type="date" />
+        @if (checkInRef.invalid && checkInRef.touched) {
+          <span class="error">Check-in date is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>Number of Nights</label>
+        <input
+          name="nights"
+          [(ngModel)]="nights"
+          required min="1" max="30"
+          #nightsRef="ngModel"
+          type="number" />
+        @if (nightsRef.invalid && nightsRef.touched) {
+          <span class="error">Between 1 and 30 nights</span>
+        }
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit" [disabled]="bookingForm.invalid">Add Booking</button>
+      <button type="button" class="btn-reset" (click)="onReset(bookingForm)">Reset</button>
+    </div>
+
+  </form>
+</div>
